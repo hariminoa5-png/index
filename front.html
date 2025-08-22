@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, mi amor ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .romantic-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 500px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        .romantic-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .question {
+            font-size: 2.5rem;
+            color: #e91e63;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background: linear-gradient(135deg, #ee5a52, #e74c3c);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(238, 90, 82, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+
+        .btn-no:hover {
+            background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
+            transform: translateY(-3px);
+        }
+
+        .heart-container {
+            display: none;
+            position: relative;
+        }
+
+        .big-heart {
+            font-size: 8rem;
+            color: #e91e63;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        .love-message {
+            font-size: 3rem;
+            color: #e91e63;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2rem;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: #ff69b4;
+            border-radius: 50%;
+            animation: sparkle 2s ease-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(360deg);
+            }
+        }
+
+        .romantic-text {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .question {
+                font-size: 2rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 200px;
+            }
+            
+            .love-message {
+                font-size: 2rem;
+            }
+            
+            .big-heart {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="romantic-container">
+        <div class="question-container">
+            <div class="question">
+                ¿Quieres seguir siendo mi novia?
+            </div>
+            <div class="romantic-text">
+                "En cada latido de mi corazón hay una respuesta que espero escuchar..."
+            </div>
+            
+            <div class="buttons-container">
+                <button class="btn btn-yes" onclick="showLove()">
+                    💕 ¡SÍ! 💕
+                </button>
+                <button class="btn btn-no" onclick="sayNo()">
+                    😢 No
+                </button>
+            </div>
+        </div>
+
+        <div class="heart-container" id="heartContainer">
+            <div class="big-heart">❤️</div>
+            <div class="love-message">¡TE AMO!</div>
+            <div class="romantic-text">
+                "Eres mi universo entero, mi razón de sonreír cada día"
+            </div>
+            <button class="btn btn-yes" onclick="resetPage()" style="margin-top: 20px;">
+                💝 Otra vez
+            </button>
+        </div>
+
+        <div class="floating-hearts" id="floatingHearts"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <script>
+        function showLove() {
+            const questionContainer = document.querySelector('.question-container');
+            const heartContainer = document.getElementById('heartContainer');
+            
+            // Ocultar pregunta y mostrar corazón
+            questionContainer.style.display = 'none';
+            heartContainer.style.display = 'block';
+            
+            // Crear corazones flotantes
+            createFloatingHearts();
+            
+            // Crear partículas brillantes
+            createParticles();
+            
+            // Cambiar fondo
+            document.body.style.background = 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%)';
+        }
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['💖', '💕', '💝', '💗', '💘', '❤️', '💙', '💜'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 6000);
+                }, i * 200);
+            }
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.width = (Math.random() * 8 + 4) + 'px';
+                    particle.style.height = particle.style.width;
+                    particle.style.animationDelay = Math.random() * 1 + 's';
+                    container.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        function sayNo() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            
+            btn.textContent = '💔 ¿En serio?';
+            btn.style.background = 'linear-gradient(135deg, #95a5a6, #7f8c8d)';
+            
+            setTimeout(() => {
+                btn.textContent = '😢 Piénsalo mejor';
+                setTimeout(() => {
+                    btn.textContent = '❤️ Di que sí';
+                    btn.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a52)';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.background = 'linear-gradient(135deg, #95a5a6, #7f8c8d)';
+                    }, 1500);
+                }, 1500);
+            }, 1000);
+        }
+
+        function resetPage() {
+            const questionContainer = document.querySelector('.question-container');
+            const heartContainer = document.getElementById('heartContainer');
+            
+            heartContainer.style.display = 'none';
+            questionContainer.style.display = 'block';
+            
+            document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            
+            // Limpiar efectos
+            document.getElementById('floatingHearts').innerHTML = '';
+            document.getElementById('particles').innerHTML = '';
+        }
+
+        // Efecto de partículas de fondo continuo
+        setInterval(() => {
+            if (document.getElementById('heartContainer').style.display !== 'block') {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.background = 'rgba(255, 255, 255, 0.8)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = '-5px';
+                particle.style.pointerEvents = 'none';
+                particle.style.animation = 'sparkle 4s ease-out forwards';
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 4000);
+            }
+        }, 300);
+    </script>
+</body>
+</html>
